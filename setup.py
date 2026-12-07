@@ -29,7 +29,7 @@ setup(
     },
     install_requires=[
         "requests",
-        "cryptography>=46.0.6,<51",
+        "cryptography>=46.0.6,<52",
         "lxml>=6.1.0,<7",
         "signxml>=5.2,<6",
     ],
