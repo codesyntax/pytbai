@@ -59,9 +59,12 @@ def test_signed_xml_uses_the_ticketbai_signature_profile():
     assert {
         "SigningCertificateV2",
         "SignaturePolicyIdentifier",
-        "SignerRole",
         "DataObjectFormat",
     } <= tags
+    # XAdES pairs SigningCertificateV2 with SignerRoleV2. signxml 5.5+
+    # emits that pair, while earlier 5.x releases emitted SignerRole.
+    # TicketBAI admits either role element.
+    assert len({"SignerRole", "SignerRoleV2"} & tags) == 1
 
 
 def test_signed_xml_validates_against_the_bundled_schema():
