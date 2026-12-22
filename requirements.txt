@@ -1,0 +1,7 @@
+# Pinned dependencies for CI and local test runs so pull requests and merge
+# commits are tested against the same signing stack. Update deliberately.
+cryptography==51.0.1
+lxml==6.2.1
+pytest==9.2.0
+requests==2.34.2
+signxml==5.6.1
